@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitnessApp.Views.ExerciciosPage">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="IniciarItem" Text="Iniciar treino" Clicked="OnIniciarFinalizarClicked" />
+        <ToolbarItem x:Name="TemaItem" Text="Modo escuro" Clicked="OnTemaClicked" />
+        <ToolbarItem Text="+ Exercício" Clicked="OnNovoExercicioClicked" />
+        <ToolbarItem Text="Reiniciar" Clicked="OnReiniciarClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="16" RowDefinitions="Auto,Auto,*">
+        <Border Padding="12" Margin="0,0,0,8"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="{DynamicResource CorPrimaria}"
+                Stroke="{DynamicResource CorPrimaria}">
+            <Label Text="{Binding Resumo}" FontAttributes="Bold" FontSize="16"
+                   TextColor="{DynamicResource TextoSobreCor}" />
+        </Border>
+
+        <Label x:Name="TempoLabel" Grid.Row="1"
+               Text="Tempo: 00:00:00" FontSize="20" FontAttributes="Bold"
+               TextColor="{DynamicResource CorSecundaria}" Margin="0,0,0,8" />
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Exercicios}"
+                        EmptyView="Nenhum exercício. Toque em + Exercício.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,4"
+                            StrokeShape="RoundRectangle 10"
+                            Stroke="{DynamicResource CorPrimaria}" StrokeThickness="1"
+                            BackgroundColor="{DynamicResource Superficie}">
+                        <VerticalStackLayout Spacing="6">
+                            <Image Source="{Binding Imagem}"
+                                   IsVisible="{Binding TemImagem}"
+                                   HeightRequest="160" Aspect="AspectFill" />
+                            <Label Text="{Binding Nome}" FontSize="18" FontAttributes="Bold"
+                                   TextColor="{DynamicResource CorSecundaria}" />
+                            <Label Text="{Binding Status}"
+                                   TextColor="{DynamicResource TextoSecundario}" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="+1 série" Clicked="OnMarcarSerieClicked" />
+                                <Button Text="Vídeo" Style="{StaticResource BotaoContorno}"
+                                        Clicked="OnVideoClicked" />
+                                <Button Text="Foto" Style="{StaticResource BotaoContorno}"
+                                        Clicked="OnFotoClicked" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="Editar" Clicked="OnEditarExercicioClicked" />
+                                <Button Text="Excluir" Style="{StaticResource BotaoContorno}"
+                                        Clicked="OnExcluirExercicioClicked" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

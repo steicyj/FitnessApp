@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitnessApp.Views.TreinosPage"
+             Title="Meus Treinos">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="TemaItem" Text="Modo escuro" Clicked="OnTemaClicked" />
+        <ToolbarItem Text="+ Novo treino" Clicked="OnNovoTreinoClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="16" RowDefinitions="Auto,*">
+        <Label Text="Organize seus treinos e acompanhe as séries."
+               TextColor="{DynamicResource TextoSecundario}" FontSize="14" Margin="0,0,0,8" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Treinos}"
+                        EmptyView="Nenhum treino cadastrado. Toque em + Novo treino.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,4"
+                            StrokeShape="RoundRectangle 10"
+                            Stroke="{DynamicResource CorPrimaria}" StrokeThickness="1"
+                            BackgroundColor="{DynamicResource Superficie}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Nome}" FontSize="18" FontAttributes="Bold"
+                                   TextColor="{DynamicResource CorSecundaria}" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="Abrir" Clicked="OnAbrirClicked" />
+                                <Button Text="Editar" Clicked="OnEditarClicked" />
+                                <Button Text="Excluir" Style="{StaticResource BotaoContorno}"
+                                        Clicked="OnExcluirClicked" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
